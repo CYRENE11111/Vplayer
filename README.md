@@ -7,8 +7,7 @@
 
 ## 1. 项目简介
 
-模仿 MX Player / VLC / nPlayer 的**本地视频播放器**：只播放设备里已经存在的视频文件，不含在线内容源。
-理由：课程项目需要能完全闭环、又能体现技术含量的题目；本地播放器一部手机就能测，不需要后端。
+模仿 MX Player / VLC / nPlayer 的**本地视频播放器**：播放设备里已经存在的视频文件。
 
 **应用名**：VPlayer（暂定，可改）
 **包名**：`com.team.vplayer`（暂定，可改）
@@ -27,8 +26,6 @@
 | UI | ViewBinding + Material Components + RecyclerView |
 | 架构 | MVVM（每模块一个 Repository + ViewModel） |
 | 依赖注入 | 手写 `ServiceLocator`（不引入 Hilt/Koin） |
-
-> 以上为**我的建议**，如果课程老师对某些库有要求（例如要求用 Java / MediaPlayer），以课程要求为准。
 
 ---
 
@@ -190,7 +187,6 @@ data class Video(
 - 仓库分支：`main`（整合）+ `feat/a-ui` / `feat/b-data` / `feat/c-player`（各自开发）。
 - **每人 10 次工作 = 10 次提交，分 10 天完成**（大约每天 1 次）。
 - **每次提交 = 本次的功能代码 + 对应模块 README 的更新**（在 README 的"工作记录"章节追加一条）。
-- **每次提交必须包含一定行数的真实代码**，不能只提交文档或空提交——老师会看代码行数。
 - commit message 用约定式前缀，例如：
   - `feat(列表): 完成首页网格与排序`
   - `fix(播放): 修复拖动进度条跳帧`
@@ -221,9 +217,6 @@ data class Video(
 - 提交：分支 / commit 短哈希 / 说明
 ```
 
-> 作用：**下次继续时不用重新想**；同时也是老师检查"每天有进展"的证据，随代码一起提交。
-> `docs/` 下的计划文档由 A 维护，可按需提交，不计入 10 次功能提交。
-
 ---
 
 ## 9. 里程碑（与三人计划对齐）
@@ -243,7 +236,6 @@ data class Video(
 
 - **共享文件冲突**：`AndroidManifest.xml`、`build.gradle`、共享 `res/values` 是冲突高发区，一律走"需求清单"。
 - **进度不一致**：每 2–3 次工作开一次 10 分钟同步会，对齐接口。
-- **提交行数**：老师要求每次提交有代码量，所以别把工作记录单独提交，一定和代码一起。
 - **模拟器解码差**：务必用真机测试播放效果，尤其是字幕和倍速。
 - **ExoPlayer/Media3 版本**：三人统一用一个版本，由 A 写在 `libs.versions.toml`。
 - **权限适配**：Android 13+ 用 `READ_MEDIA_VIDEO`，低版本用 `READ_EXTERNAL_STORAGE`；悬浮窗和 PIP 需要额外权限。
