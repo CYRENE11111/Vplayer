@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Vplayer"
+rootProject.name = "AndroidFinalWork"
 include(":app")
  
